@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Untuk Kamu</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: black;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .text {
+      color: white;
+      max-width: 600px;
+    }
+
+    .text h1 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .nav {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 30px;
+    }
+
+    button {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      padding: 10px 18px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: rgba(255,255,255,0.4);
+    }
+  </style>
+</head>
+<body>
+
+<div class="slide active" style="background-image:url('dia1.jpg')">
+  <div class="overlay">
+    <div class="text">
+      <h1>HAII BIDADARI</h1>
+      <p>Sorry kalau aku alay.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" style="background-image:url('dia2.jpg')">
+  <div class="overlay">
+    <div class="text">
+      <h1>HAII LAGI CANTIKK</h1>
+      <p>Aku sebenarnya gatau lagi, apa yang harus aku sampaikan.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" style="background-image:url('dia3.jpg')">
+  <div class="overlay">
+    <div class="text">
+      <h1>PLISS JANGAN BOSEN</h1>
+      <p>Tapi satu hal yang harus kamu tahu adalah. Aku di sini, bukan karena penasaran, atau cuma coba-coba.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" style="background-image:url('dia4.jpg')">
+  <div class="overlay">
+    <div class="text">
+      <h1>SEBENTAR YA</h1>
+      <p>Aku benar-benar datang, karena aku ingin berada terus di samping kamu ip.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" style="background-image:url('dia.jpeg')">
+  <div class="overlay">
+    <div class="text">
+      <h1>TERAKHIRRRR</h1>
+      <p>Terima kasih sudah sampai akhir, walaupun pada akhirnya tidak bersama, senang bisa menjalani hari bersama kamu.</p>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <button onclick="prev()">← Prev</button>
+  <button onclick="next()">Next →</button>
+</div>
+
+<script>
+  let slides = document.querySelectorAll('.slide');
+  let index = 0;
+
+  function showSlide(i) {
+    slides[index].classList.remove('active');
+    index = (i + slides.length) % slides.length;
+    slides[index].classList.add('active');
+  }
+
+  function next() {
+    showSlide(index + 1);
+  }
+
+  function prev() {
+    showSlide(index - 1);
+  }
+</script>
+
+</body>
+</html>
